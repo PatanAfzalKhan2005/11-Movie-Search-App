@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Movie Search App</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body data-theme="dark">
+		<div class="page-fade"></div>
+		<div class="app">
+			<header class="app-header">
+				<div>
+					<p class="eyebrow">Cinema Finder</p>
+					<h1>Movie Search</h1>
+					<p class="subtitle">Find films, series, and episodes fast with smart filters.</p>
+				</div>
+				<div class="header-actions">
+					<button
+						class="btn ghost"
+						id="themeToggle"
+						aria-label="Toggle theme"
+						type="button"
+					>
+						<span class="icon" aria-hidden="true">&#9788;</span>
+						<span>Theme</span>
+					</button>
+				</div>
+			</header>
+
+			<section class="search-panel" aria-label="Movie search">
+				<form id="searchForm" class="search-form" autocomplete="off">
+					<div class="field floating">
+						<input
+							type="text"
+							id="searchInput"
+							name="search"
+							required
+							aria-label="Search movies"
+						/>
+						<label for="searchInput">Search movies or series</label>
+					</div>
+					<button class="btn primary" type="submit" id="searchButton">
+						Search
+					</button>
+				</form>
+
+				<div class="filters" aria-label="Filters">
+					<div class="field">
+						<label for="yearFilter">Year</label>
+						<input type="number" id="yearFilter" placeholder="e.g. 2020" />
+					</div>
+					<div class="field">
+						<label for="typeFilter">Type</label>
+						<select id="typeFilter">
+							<option value="">All</option>
+							<option value="movie">Movie</option>
+							<option value="series">Series</option>
+							<option value="episode">Episode</option>
+						</select>
+					</div>
+					<div class="field">
+						<label for="sortFilter">Sort</label>
+						<select id="sortFilter">
+							<option value="title-asc">Title (A-Z)</option>
+							<option value="year-desc">Year (Newest)</option>
+							<option value="year-asc">Year (Oldest)</option>
+						</select>
+					</div>
+					<button class="btn ghost" id="clearFilters" type="button">
+						Clear Filters
+					</button>
+				</div>
+			</section>
+
+			<section class="info-row">
+				<div class="history" aria-label="Search history">
+					<h2>Recent Searches</h2>
+					<div id="historyList" class="chip-list" role="list"></div>
+				</div>
+				<div class="favorites" aria-label="Favorites">
+					<h2>Favorites</h2>
+					<div id="favoritesList" class="favorites-list"></div>
+				</div>
+			</section>
+
+			<section class="results" aria-label="Search results">
+				<div id="errorBanner" class="error-banner" role="alert" hidden></div>
+				<div id="moviesGrid" class="movies-grid" role="list"></div>
+				<div id="emptyState" class="empty-state" hidden>
+					<div class="empty-illustration" aria-hidden="true"></div>
+					<h3>No results yet</h3>
+					<p>Try a different title or loosen your filters.</p>
+				</div>
+				<div id="loader" class="loader" aria-live="polite" hidden>
+					<div class="spinner"></div>
+					<span>Loading more movies...</span>
+				</div>
+				<div id="sentinel" aria-hidden="true"></div>
+			</section>
+		</div>
+
+		<button id="backToTop" class="back-to-top" type="button" aria-label="Back to top">
+			&#8679;
+		</button>
+
+		<div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+			<div class="modal-content" role="document">
+				<button class="modal-close" id="modalClose" aria-label="Close details" type="button">
+					&times;
+				</button>
+				<div id="modalBody" class="modal-body"></div>
+			</div>
+		</div>
+
+		<script src="script.js"></script>
+	</body>
+</html>
